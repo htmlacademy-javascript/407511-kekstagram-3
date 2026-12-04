@@ -5,7 +5,6 @@ import {Scale} from './consts';
 const bodyElement = document.querySelector('body');
 const formElement = bodyElement.querySelector('.img-upload__form');
 const uploadInputElement = formElement.querySelector('.img-upload__input');
-const uploadControlElement = formElement.querySelector('.img-upload__control');
 const overlayElement = formElement.querySelector('.img-upload__overlay');
 const closeButtonElement = formElement.querySelector('.img-upload__cancel');
 const zoomInButtonElement = formElement.querySelector('.scale__control--bigger');

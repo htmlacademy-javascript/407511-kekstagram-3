@@ -1,10 +1,10 @@
 import {renderElements} from './renderer.js';
 import {deleteComments, createCommentElement} from './comments.js';
 import {COMMENTS_UPLOAD_STEP} from './consts.js';
-import {closeModal} from './modal.js';
 import {isEscapeKey} from './util.js';
 
-const bigPictureElement = document.querySelector('.big-picture');
+const bodyElement = document.querySelector('body');
+const bigPictureElement = bodyElement.querySelector('.big-picture');
 const closeButtonElement = bigPictureElement.querySelector('.big-picture__cancel');
 const imageElement = bigPictureElement.querySelector('.big-picture__img img');
 const likesCountElement = bigPictureElement.querySelector('.likes-count');
@@ -61,6 +61,10 @@ function showMoreButton () {
 function hideMoreButton () {
   showMoreElement.classList.add('hidden');
   showMoreElement.removeEventListener('click', onMoreButtonClick);
+}
+
+function closeModal () {
+  bodyElement.classList.remove('modal-open');
 }
 
 function onDocumentKeydown (evt) {

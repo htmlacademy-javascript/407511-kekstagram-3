@@ -33,4 +33,8 @@ function isEscapeKey (evt) {
   return evt.key === 'Escape';
 }
 
-export {getRandomArrElement, getRandomInteger, createIdGenerator, isEscapeKey};
+function isEnterKey (evt) {
+  return evt.key === 'Enter';
+}
+
+export {getRandomArrElement, getRandomInteger, createIdGenerator, isEscapeKey, isEnterKey};

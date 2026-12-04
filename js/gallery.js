@@ -23,7 +23,6 @@ function onGalleryClick (pictures, evt) {
 function renderGallery (pictures) {
   renderElements(pictures, galleryElement, createPictureElement);
   galleryElement.addEventListener('click', (evt) => {
-    evt.preventDefault();
     onGalleryClick(pictures, evt);
   });
 }

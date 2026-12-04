@@ -77,4 +77,25 @@ const COMMENT_MOCK = `Всё отлично!
 const MINUTES_PER_HOUR = 60;
 
 
-export {PHOTO_COUNT, CommentCount, Likes, AvatarId, PhotoId, CommentId, CommentLength, DescriptionLength, NAMES, DESCRIPTION_MOCK, COMMENT_MOCK, MINUTES_PER_HOUR, COMMENTS_UPLOAD_STEP};
+const DefaultFilter = {
+  name: 'none',
+  value: 100
+};
+
+const EffectToFilterName = {
+  'chrome': {name: 'grayscale', min: 0, max: 1, step: 0.1},
+  'sepia': {name: 'sepia', min: 0, max: 1, step: 0.1},
+  'marvin': {name: 'invert', min: 0, max: 100, step: 1, unit: '%'},
+  'phobos': {name: 'blur', min: 0, max: 3, step: 0.1, unit: 'px'},
+  'heat': {name: 'brightness', min: 0, max: 3, step: 0.1}
+};
+
+const Scale = {
+  MIN: 25,
+  MAX: 100,
+  STEP: 25,
+  DEFAULT: 100
+};
+
+
+export {PHOTO_COUNT, CommentCount, Likes, AvatarId, PhotoId, CommentId, CommentLength, DescriptionLength, NAMES, DESCRIPTION_MOCK, COMMENT_MOCK, MINUTES_PER_HOUR, COMMENTS_UPLOAD_STEP, DefaultFilter, EffectToFilterName, Scale};

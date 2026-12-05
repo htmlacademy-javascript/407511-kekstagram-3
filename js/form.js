@@ -9,7 +9,7 @@ const overlayElement = formElement.querySelector('.img-upload__overlay');
 const closeButtonElement = formElement.querySelector('.img-upload__cancel');
 const zoomInButtonElement = formElement.querySelector('.scale__control--bigger');
 const zoomOutButtonElement = formElement.querySelector('.scale__control--smaller');
-const previewElement = formElement.querySelector('.img-upload__preview');
+const previewElement = formElement.querySelector('.img-upload__preview img');
 const hashtagsElement = formElement.querySelector('.text__hashtags');
 const commentElement = formElement.querySelector('.text__description');
 

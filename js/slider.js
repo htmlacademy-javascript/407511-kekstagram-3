@@ -1,6 +1,6 @@
 import {DefaultFilter, EffectToFilterName} from './consts';
 const formElement = document.querySelector('.img-upload__form');
-const previewElement = formElement.querySelector('.img-upload__preview');
+const previewElement = formElement.querySelector('.img-upload__preview img');
 const effectControlElements = formElement.querySelectorAll('.effects__radio');
 const effectLevelElement = formElement.querySelector('.effect-level__value');
 const sliderContainerElement = formElement.querySelector('.effect-level');

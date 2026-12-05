@@ -1,6 +1,6 @@
 import {createSlider, resetFilter, deleteSlider} from './slider.js';
 import {isEscapeKey} from './util.js';
-import {Scale} from './consts.js';
+import {Scale, HASHTAG_MAX_COUNT, DESCRIPTION_MAX_LENGTH, HASHTAG_REGEXP} from './consts.js';
 
 const bodyElement = document.querySelector('body');
 const formElement = bodyElement.querySelector('.img-upload__form');
@@ -13,9 +13,6 @@ const previewElement = formElement.querySelector('.img-upload__preview');
 const hashtagsElement = formElement.querySelector('.text__hashtags');
 const commentElement = formElement.querySelector('.text__description');
 
-const HASHTAG_MAX_COUNT = 5;
-const COMMENT_MAX_LENGTH = 140;
-const HASHTAG_REGEXP = /^#[a-zа-яё0-9]{1,19}$/i;
 
 const pristine = new Pristine(formElement, {
   classTo: 'img-upload__field-wrapper',
@@ -101,7 +98,7 @@ function checkIsHashtagUnique (hashtag, items) {
 }
 
 function checkCommentLength (comment) {
-  return comment.length <= COMMENT_MAX_LENGTH;
+  return comment.length <= DESCRIPTION_MAX_LENGTH;
 }
 
 pristine.addValidator(

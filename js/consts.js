@@ -97,5 +97,9 @@ const Scale = {
   DEFAULT: 100
 };
 
+const HASHTAG_MAX_COUNT = 5;
+const DESCRIPTION_MAX_LENGTH = 140;
+const HASHTAG_REGEXP = /^#[a-zа-яё0-9]{1,19}$/i;
 
-export {PHOTO_COUNT, CommentCount, Likes, AvatarId, PhotoId, CommentId, CommentLength, DescriptionLength, NAMES, DESCRIPTION_MOCK, COMMENT_MOCK, MINUTES_PER_HOUR, COMMENTS_UPLOAD_STEP, DefaultFilter, EffectToFilterName, Scale};
+
+export {PHOTO_COUNT, CommentCount, Likes, AvatarId, PhotoId, CommentId, CommentLength, DescriptionLength, NAMES, DESCRIPTION_MOCK, COMMENT_MOCK, MINUTES_PER_HOUR, COMMENTS_UPLOAD_STEP, DefaultFilter, EffectToFilterName, Scale, HASHTAG_MAX_COUNT, DESCRIPTION_MAX_LENGTH, HASHTAG_REGEXP};

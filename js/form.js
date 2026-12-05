@@ -55,9 +55,13 @@ function onCloseButtonClick () {
 
 function onDocumentKeydown (evt) {
   if (isEscapeKey(evt)) {
-    evt.preventDefault();
-    resetForm();
-    closeForm();
+    if (evt.target === hashtagsElement || evt.target === commentElement) {
+      evt.stopPropagation();
+    } else {
+      evt.preventDefault();
+      resetForm();
+      closeForm();
+    }
   }
 }
 

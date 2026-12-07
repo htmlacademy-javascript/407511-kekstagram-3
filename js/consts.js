@@ -101,7 +101,7 @@ const ValidationSetting = {
   HASHTAG_COUNT: 5,
   HASHTAG_REGEXP: /^#[a-zа-яё0-9]+$/i,
   MESSAGE_LENGTH: 140,
-  HASHTAG_LENGTH: 20,
+  HASHTAG_LENGTH: 20
 };
 
 const ValidationError = {

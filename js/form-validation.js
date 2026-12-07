@@ -1,5 +1,5 @@
 
-import {isItemUnique} from './util.js';
+import {isItemUnique, removeExtraSpaces} from './util.js';
 import {ValidationSetting, ValidationError} from './consts.js';
 
 const bodyElement = document.querySelector('body');
@@ -16,7 +16,7 @@ const pristine = new Pristine(formElement, {
 }, false);
 
 function getHashtags (str) {
-  return str.toLowerCase().split(' ');
+  return removeExtraSpaces(str).toLowerCase().split(' ');
 }
 
 function isHashtagsCountValid (input) {
@@ -56,6 +56,7 @@ pristine.addValidator(hashtagsElement, areHashtagsLengthsValid, ValidationError.
 pristine.addValidator(commentElement, isCommentLengthValid, ValidationError.COMMENT_LENGTH);
 
 function onInputChange (evt) {
+  evt.target.value = removeExtraSpaces(evt.target.value);
   pristine.validate(evt.target);
 }
 

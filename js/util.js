@@ -42,4 +42,8 @@ function isItemUnique (item, sequence) {
   return !sequence.includes(item, index);
 }
 
-export {getRandomArrElement, getRandomInteger, createIdGenerator, isEscapeKey, isEnterKey, isItemUnique};
+function removeExtraSpaces (str) {
+  return str.replaceAll(/\s{2,}/g, ' ').trim();
+}
+
+export {getRandomArrElement, getRandomInteger, createIdGenerator, isEscapeKey, isEnterKey, isItemUnique, removeExtraSpaces};

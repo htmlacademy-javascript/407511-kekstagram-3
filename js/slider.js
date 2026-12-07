@@ -59,7 +59,7 @@ function updatePreview (value) {
     applyDefaultFilter();
   } else {
     const name = EffectToFilterName[filterName].name;
-    const unit = EffectToFilterName[filterName]?.unit ?? '';
+    const unit = EffectToFilterName[filterName].unit ?? '';
     previewElement.style.filter = `${name}(${value}${unit})`;
   }
 }

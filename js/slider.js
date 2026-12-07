@@ -1,8 +1,8 @@
 import {DefaultFilter, EffectToFilterName} from './consts';
 const formElement = document.querySelector('.img-upload__form');
 const previewElement = formElement.querySelector('.img-upload__preview img');
-const effectControlElements = formElement.querySelectorAll('.effects__radio');
-const effectLevelElement = formElement.querySelector('.effect-level__value');
+const filterControlElements = formElement.querySelectorAll('.effects__radio');
+const filterLevelElement = formElement.querySelector('.effect-level__value');
 const sliderContainerElement = formElement.querySelector('.effect-level');
 const sliderElement = sliderContainerElement.querySelector('.effect-level__slider');
 
@@ -28,7 +28,7 @@ function createSlider () {
 
   sliderElement.noUiSlider.on('update', () => {
     const value = sliderElement.noUiSlider.get();
-    updateEffectValue(value);
+    updateFilterValue(value);
     updatePreview(value);
   });
 }
@@ -49,14 +49,14 @@ function updateSliderSettings (filterName) {
   });
 }
 
-function updateEffectValue (value) {
-  effectLevelElement.value = value;
+function updateFilterValue (value) {
+  filterLevelElement.value = value;
 }
 
 function updatePreview (value) {
   const filterName = document.querySelector('[type="radio"]:checked').value;
   if (filterName === DefaultFilter.name) {
-    resetFilter();
+    applyDefaultFilter();
   } else {
     const name = EffectToFilterName[filterName].name;
     const unit = EffectToFilterName[filterName]?.unit ?? '';
@@ -74,26 +74,29 @@ function hideSlider () {
   sliderContainerElement.classList.add('visually-hidden');
 }
 
-function resetFilter () {
-  previewElement.style.filter = 'unset';
-  document.querySelector(`[type="radio"][value=${DefaultFilter.name}]`).checked = true;
+function applyDefaultFilter () {
+  previewElement.style.filter = null;
   hideSlider();
 }
 
-function onEffectChange () {
+function resetFilter () {
+  document.querySelector(`[type="radio"][value=${DefaultFilter.name}]`).checked = true;
+}
+
+function onFilterChange () {
   const filterName = document.querySelector('[type="radio"]:checked').value;
 
   if (filterName === DefaultFilter.name) {
-    previewElement.style.filter = 'unset';
-    hideSlider();
+    applyDefaultFilter();
   } else {
     showSlider();
     updateSliderSettings(filterName);
   }
 }
 
-
-effectControlElements.forEach((item) => item.addEventListener('change', onEffectChange));
+filterControlElements.forEach((item) => item.addEventListener('change', onFilterChange));
 
 
 export {createSlider, resetFilter, deleteSlider};
+
+// Можно поменять везде effect на filter

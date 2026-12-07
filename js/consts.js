@@ -97,9 +97,25 @@ const Scale = {
   DEFAULT: 100
 };
 
-const HASHTAG_MAX_COUNT = 5;
-const DESCRIPTION_MAX_LENGTH = 140;
-const HASHTAG_REGEXP = /^#[a-zа-яё0-9]{1,19}$/i;
+const ValidationSetting = {
+  HASHTAG_COUNT: 5,
+  HASHTAG_REGEXP: /^#[a-zа-яё0-9]+$/i,
+  MESSAGE_LENGTH: 140,
+  HASHTAG_LENGTH: 20,
+};
+
+const ValidationError = {
+  NON_UNIQUE: 'Хэштеги не должны повторяться.',
+  HASHTAG_COUNT: 'Нельзя указать больше 5 хэштегов.',
+  HASHTAG_VALIDITY: 'Хэштег должен начинаться с символа # и состоять только из букв и чисел.',
+  HASHTAG_LENGTH: 'Максимальная длина хэштега - 20 символов',
+  COMMENT_LENGTH: 'Длина комментария больше 140 символов.',
+};
+
+const MessageCssId = {
+  ERROR: 'error',
+  SUCCESS: 'success'
+};
 
 
-export {PHOTO_COUNT, CommentCount, Likes, AvatarId, PhotoId, CommentId, CommentLength, DescriptionLength, NAMES, DESCRIPTION_MOCK, COMMENT_MOCK, MINUTES_PER_HOUR, COMMENTS_UPLOAD_STEP, DefaultFilter, EffectToFilterName, Scale, HASHTAG_MAX_COUNT, DESCRIPTION_MAX_LENGTH, HASHTAG_REGEXP};
+export {PHOTO_COUNT, CommentCount, Likes, AvatarId, PhotoId, CommentId, CommentLength, DescriptionLength, NAMES, DESCRIPTION_MOCK, COMMENT_MOCK, MINUTES_PER_HOUR, COMMENTS_UPLOAD_STEP, DefaultFilter, EffectToFilterName, Scale, ValidationSetting, ValidationError, MessageCssId};

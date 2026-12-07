@@ -37,4 +37,9 @@ function isEnterKey (evt) {
   return evt.key === 'Enter';
 }
 
-export {getRandomArrElement, getRandomInteger, createIdGenerator, isEscapeKey, isEnterKey};
+function isItemUnique (item, sequence) {
+  const index = sequence.indexOf(item) + 1;
+  return !sequence.includes(item, index);
+}
+
+export {getRandomArrElement, getRandomInteger, createIdGenerator, isEscapeKey, isEnterKey, isItemUnique};

@@ -98,5 +98,3 @@ filterControlElements.forEach((item) => item.addEventListener('change', onFilter
 
 
 export {createSlider, resetFilter, deleteSlider};
-
-// Можно поменять везде effect на filter

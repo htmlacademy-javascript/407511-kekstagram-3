@@ -1,6 +1,7 @@
 import {createSlider, resetFilter, deleteSlider} from './slider.js';
 import {isEscapeKey} from './util.js';
-import {Scale} from './consts.js';
+import {Scale, MessageCssId} from './consts.js';
+import {checkIsFormValid, resetFormErrors} from './form-validation.js';
 
 const bodyElement = document.querySelector('body');
 const formElement = bodyElement.querySelector('.img-upload__form');
@@ -9,20 +10,9 @@ const overlayElement = formElement.querySelector('.img-upload__overlay');
 const closeButtonElement = formElement.querySelector('.img-upload__cancel');
 const zoomInButtonElement = formElement.querySelector('.scale__control--bigger');
 const zoomOutButtonElement = formElement.querySelector('.scale__control--smaller');
-const previewElement = formElement.querySelector('.img-upload__preview');
+const previewElement = formElement.querySelector('.img-upload__preview img');
 const hashtagsElement = formElement.querySelector('.text__hashtags');
 const commentElement = formElement.querySelector('.text__description');
-
-const HASHTAG_MAX_COUNT = 5;
-const COMMENT_MAX_LENGTH = 140;
-const HASHTAG_REGEXP = /^#[a-zа-яё0-9]{1,19}$/i;
-
-const pristine = new Pristine(formElement, {
-  classTo: 'img-upload__field-wrapper',
-  errorTextParent: 'img-upload__field-wrapper',
-  errorTextTag: 'div',
-  errorTextClass: 'img-upload__field-wrapper--error'
-}, false);
 
 
 function openForm () {
@@ -42,13 +32,13 @@ function closeForm () {
 }
 
 function resetForm () {
-  document.querySelector('.img-upload__input').value = '';
+  document.querySelector('.img-upload__input').value = null;
   document.querySelector('.scale__control--value').value = `${Scale.DEFAULT }%`;
   document.querySelector('.text__hashtags').value = '';
   document.querySelector('.text__description').value = '';
   resetFilter();
   resizePhoto(Scale.DEFAULT);
-  pristine.reset();
+  resetFormErrors();
 }
 
 function onCloseButtonClick () {
@@ -58,9 +48,13 @@ function onCloseButtonClick () {
 
 function onDocumentKeydown (evt) {
   if (isEscapeKey(evt)) {
-    evt.preventDefault();
-    resetForm();
-    closeForm();
+    if (evt.target === hashtagsElement || evt.target === commentElement) {
+      evt.stopPropagation();
+    } else {
+      evt.preventDefault();
+      resetForm();
+      closeForm();
+    }
   }
 }
 
@@ -87,46 +81,6 @@ zoomOutButtonElement.addEventListener('click', () => {
   updateScale(-Scale.STEP);
 });
 
-function checkHashtag (hashtag) {
-  return HASHTAG_REGEXP.test(hashtag);
-}
-
-function checkHashtagsCount (hashtags) {
-  return hashtags.length <= HASHTAG_MAX_COUNT;
-}
-
-function checkIsHashtagUnique (hashtag, items) {
-  const tags = items.filter((item) => item === hashtag);
-  return tags.length === 1;
-}
-
-function checkCommentLength (comment) {
-  return comment.length <= COMMENT_MAX_LENGTH;
-}
-
-pristine.addValidator(
-  hashtagsElement,
-  (value) => value.split(' ').every((item, index, arr) => checkIsHashtagUnique(item, arr)),
-  'Хэштеги не должны повторяться'
-);
-pristine.addValidator(
-  hashtagsElement,
-  (value) => checkHashtagsCount(value.split(' ')),
-  'Нельзя указать больше 5 хэштегов'
-);
-pristine.addValidator(
-  hashtagsElement,
-  (value) => {
-    if (value.length === 0) {
-      return true;
-    }
-    return value.split(' ').every((item) => checkHashtag(item));
-  },
-  'Хэштег должен начинаться с символа # и состоять только из букв и чисел.'
-);
-
-pristine.addValidator(commentElement, checkCommentLength, 'Длина комментария больше 140 символов');
-
 function showMessage (id) {
   const messageElement = document.querySelector(`#${id}`).content.querySelector(`.${id}`).cloneNode(true);
   document.body.append(messageElement);
@@ -137,12 +91,13 @@ function showMessage (id) {
 }
 
 function onSubmitError () {
-  showMessage('error');
+  showMessage(MessageCssId.ERROR);
 }
 
 function onSubmitSuccess () {
-  showMessage('success');
   resetForm();
+  closeForm();
+  showMessage(MessageCssId.SUCCESS);
 }
 
 function onFileUpload () {
@@ -153,7 +108,7 @@ uploadInputElement.addEventListener('change', onFileUpload);
 
 formElement.addEventListener('submit', (evt) => {
   evt.preventDefault();
-  const isValid = pristine.validate();
+  const isValid = checkIsFormValid();
   if (!isValid) {
     onSubmitError();
   } else {

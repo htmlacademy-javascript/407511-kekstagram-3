@@ -1,8 +1,8 @@
 import {openBigPicture} from './big-picure.js';
 import {renderElements} from './renderer.js';
 import {createPictureElement} from './picture.js';
-const bodyElement = document.querySelector('body');
 
+const bodyElement = document.querySelector('body');
 const galleryElement = document.querySelector('.pictures');
 
 function openModal () {

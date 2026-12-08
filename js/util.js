@@ -37,4 +37,13 @@ function isEnterKey (evt) {
   return evt.key === 'Enter';
 }
 
-export {getRandomArrElement, getRandomInteger, createIdGenerator, isEscapeKey, isEnterKey};
+function isItemUnique (item, sequence) {
+  const index = sequence.indexOf(item) + 1;
+  return !sequence.includes(item, index);
+}
+
+function removeExtraSpaces (str) {
+  return str.replaceAll(/\s{2,}/g, ' ').trim();
+}
+
+export {getRandomArrElement, getRandomInteger, createIdGenerator, isEscapeKey, isEnterKey, isItemUnique, removeExtraSpaces};

@@ -1,4 +1,5 @@
-import {DefaultFilter, EffectToFilterName} from './consts';
+import {DefaultFilter, EffectToFilterName} from './consts.js';
+
 const formElement = document.querySelector('.img-upload__form');
 const previewElement = formElement.querySelector('.img-upload__preview img');
 const filterControlElements = formElement.querySelectorAll('.effects__radio');

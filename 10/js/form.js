@@ -1,0 +1,117 @@
+import {createSlider, resetFilter, deleteSlider} from './slider.js';
+import {isEscapeKey} from './util.js';
+import {Scale, MessageCssId} from './consts.js';
+import {checkIsFormValid, resetFormErrors} from './form-validation.js';
+
+const bodyElement = document.querySelector('body');
+const formElement = bodyElement.querySelector('.img-upload__form');
+const uploadInputElement = formElement.querySelector('.img-upload__input');
+const overlayElement = formElement.querySelector('.img-upload__overlay');
+const closeButtonElement = formElement.querySelector('.img-upload__cancel');
+const zoomInButtonElement = formElement.querySelector('.scale__control--bigger');
+const zoomOutButtonElement = formElement.querySelector('.scale__control--smaller');
+const previewElement = formElement.querySelector('.img-upload__preview img');
+const hashtagsElement = formElement.querySelector('.text__hashtags');
+const commentElement = formElement.querySelector('.text__description');
+
+
+function openForm () {
+  overlayElement.classList.remove('hidden');
+  bodyElement.classList.add('modal-open');
+  closeButtonElement.addEventListener('click', onCloseButtonClick);
+  document.addEventListener('keydown', onDocumentKeydown);
+  createSlider();
+}
+
+function closeForm () {
+  overlayElement.classList.add('hidden');
+  bodyElement.classList.remove('modal-open');
+  closeButtonElement.removeEventListener('click', onCloseButtonClick);
+  document.removeEventListener('keydown', onDocumentKeydown);
+  deleteSlider();
+}
+
+function resetForm () {
+  document.querySelector('.img-upload__input').value = null;
+  document.querySelector('.scale__control--value').value = `${Scale.DEFAULT }%`;
+  document.querySelector('.text__hashtags').value = '';
+  document.querySelector('.text__description').value = '';
+  resetFilter();
+  resizePhoto(Scale.DEFAULT);
+  resetFormErrors();
+}
+
+function onCloseButtonClick () {
+  resetForm();
+  closeForm();
+}
+
+function onDocumentKeydown (evt) {
+  if (isEscapeKey(evt)) {
+    if (evt.target === hashtagsElement || evt.target === commentElement) {
+      evt.stopPropagation();
+    } else {
+      evt.preventDefault();
+      resetForm();
+      closeForm();
+    }
+  }
+}
+
+function resizePhoto (value) {
+  const scale = value / 100;
+  previewElement.style.transform = `scale(${scale})`;
+}
+
+function updateScale (value) {
+  const valueInput = document.querySelector('.scale__control--value');
+  const oldValue = parseInt(valueInput.value, 10);
+  const newValue = oldValue + value;
+  if (newValue <= Scale.MAX && newValue >= Scale.MIN) {
+    valueInput.value = `${newValue}%`;
+    resizePhoto(newValue);
+  }
+}
+
+zoomInButtonElement.addEventListener('click', () => {
+  updateScale(Scale.STEP);
+});
+
+zoomOutButtonElement.addEventListener('click', () => {
+  updateScale(-Scale.STEP);
+});
+
+function showMessage (id) {
+  const messageElement = document.querySelector(`#${id}`).content.querySelector(`.${id}`).cloneNode(true);
+  document.body.append(messageElement);
+  const closeElement = messageElement.querySelector('[type="button"]');
+  closeElement.addEventListener('click', () => {
+    messageElement.remove();
+  });
+}
+
+function onSubmitError () {
+  showMessage(MessageCssId.ERROR);
+}
+
+function onSubmitSuccess () {
+  resetForm();
+  closeForm();
+  showMessage(MessageCssId.SUCCESS);
+}
+
+function onFileUpload () {
+  openForm();
+}
+
+uploadInputElement.addEventListener('change', onFileUpload);
+
+formElement.addEventListener('submit', (evt) => {
+  evt.preventDefault();
+  const isValid = checkIsFormValid();
+  if (!isValid) {
+    onSubmitError();
+  } else {
+    onSubmitSuccess();
+  }
+});

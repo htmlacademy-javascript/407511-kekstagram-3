@@ -1,3 +1,6 @@
+import {ERROR_SHOW_TIME, MessageId} from './consts.js';
+
+
 // Генерирует случайное положительное целое число в интерале от min (включительно) до max(включительно)
 function getRandomInteger (a, b) {
   const min = Math.ceil(Math.min(Math.abs(a), Math.abs(b)));
@@ -46,4 +49,13 @@ function removeExtraSpaces (str) {
   return str.replaceAll(/\s{2,}/g, ' ').trim();
 }
 
-export {getRandomArrElement, getRandomInteger, createIdGenerator, isEscapeKey, isEnterKey, isItemUnique, removeExtraSpaces};
+function onDataLoadError () {
+  const messageElement = document.querySelector(`#${MessageId.DATA_ERROR}`).content.querySelector(`.${MessageId.DATA_ERROR}`).cloneNode(true);
+  document.body.append(messageElement);
+
+  setTimeout(() => {
+    messageElement.remove();
+  }, ERROR_SHOW_TIME);
+}
+
+export {getRandomArrElement, getRandomInteger, createIdGenerator, isEscapeKey, isEnterKey, isItemUnique, removeExtraSpaces, onDataLoadError};

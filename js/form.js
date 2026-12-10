@@ -1,7 +1,8 @@
 import {createSlider, resetFilter, deleteSlider} from './slider.js';
 import {isEscapeKey} from './util.js';
-import {Scale, MessageCssId} from './consts.js';
+import {Scale, MessageId} from './consts.js';
 import {checkIsFormValid, resetFormErrors} from './form-validation.js';
+import {sendData} from './api.js';
 
 const bodyElement = document.querySelector('body');
 const formElement = bodyElement.querySelector('.img-upload__form');
@@ -13,6 +14,7 @@ const zoomOutButtonElement = formElement.querySelector('.scale__control--smaller
 const previewElement = formElement.querySelector('.img-upload__preview img');
 const hashtagsElement = formElement.querySelector('.text__hashtags');
 const commentElement = formElement.querySelector('.text__description');
+const submitElement = formElement.querySelector('.img-upload__submit');
 
 
 function openForm () {
@@ -81,23 +83,66 @@ zoomOutButtonElement.addEventListener('click', () => {
   updateScale(-Scale.STEP);
 });
 
+function removeMessage (element) {
+  document.removeEventListener('click', onLayoutClick);
+  document.removeEventListener('keydown', onMessageKeydown);
+  document.addEventListener('keydown', onDocumentKeydown);
+  element.remove();
+}
+
+function onLayoutClick (evt) {
+  const isMessageElement = Object.values(MessageId).includes(evt.target.className);
+  if (isMessageElement) {
+    removeMessage(evt.target);
+  }
+}
+
+function onMessageKeydown (evt) {
+  if (isEscapeKey(evt)) {
+    let messageElement = null;
+    const selectors = Object.values(MessageId);
+    selectors.forEach((selector) => {
+      const element = document.querySelector(`.${selector}`);
+      if (element) {
+        messageElement = element;
+      }
+    });
+
+    if (messageElement) {
+      removeMessage(messageElement);
+    }
+  }
+}
+
 function showMessage (id) {
   const messageElement = document.querySelector(`#${id}`).content.querySelector(`.${id}`).cloneNode(true);
   document.body.append(messageElement);
+
+  document.removeEventListener('keydown', onDocumentKeydown);
+  document.addEventListener('keydown', onMessageKeydown);
+  document.addEventListener('click', onLayoutClick);
   const closeElement = messageElement.querySelector('[type="button"]');
   closeElement.addEventListener('click', () => {
-    messageElement.remove();
+    removeMessage(messageElement);
   });
 }
 
+function disableSubmitButton () {
+  submitElement.disabled = true;
+}
+
+function enableSubmitButton () {
+  submitElement.disabled = false;
+}
+
 function onSubmitError () {
-  showMessage(MessageCssId.ERROR);
+  showMessage(MessageId.ERROR);
 }
 
 function onSubmitSuccess () {
   resetForm();
   closeForm();
-  showMessage(MessageCssId.SUCCESS);
+  showMessage(MessageId.SUCCESS);
 }
 
 function onFileUpload () {
@@ -109,9 +154,16 @@ uploadInputElement.addEventListener('change', onFileUpload);
 formElement.addEventListener('submit', (evt) => {
   evt.preventDefault();
   const isValid = checkIsFormValid();
-  if (!isValid) {
-    onSubmitError();
+  if (isValid) {
+    disableSubmitButton();
+    const data = new FormData(evt.target);
+
+    sendData(data)
+      .then(onSubmitSuccess)
+      .catch(onSubmitError)
+      .finally(enableSubmitButton);
+
   } else {
-    onSubmitSuccess();
+    onSubmitError();
   }
 });

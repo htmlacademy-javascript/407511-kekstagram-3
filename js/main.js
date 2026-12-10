@@ -1,6 +1,12 @@
-import {createPhotos} from './data.js';
 import {renderGallery} from './gallery.js';
 import './form.js';
+import './api.js';
+import {getData} from './api.js';
+import {onDataLoadError} from './util.js';
 
-const photos = createPhotos();
-renderGallery(photos);
+
+getData()
+  .then((photos) => {
+    renderGallery(photos);
+  })
+  .catch(onDataLoadError);

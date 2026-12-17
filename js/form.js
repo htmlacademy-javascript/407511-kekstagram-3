@@ -1,6 +1,6 @@
 import {createSlider, resetFilter, deleteSlider} from './slider.js';
 import {isEscapeKey} from './util.js';
-import {Scale, MessageId} from './consts.js';
+import {Scale, MessageId, FILE_FORMATS} from './consts.js';
 import {checkIsFormValid, resetFormErrors} from './form-validation.js';
 import {sendData} from './api.js';
 
@@ -146,6 +146,13 @@ function onSubmitSuccess () {
 }
 
 function onFileUpload () {
+  const file = uploadInputElement.files[0];
+  const fileName = file.name.toLowerCase();
+  const isFormatValid = FILE_FORMATS.some((format) => fileName.endsWith(format));
+
+  if (isFormatValid) {
+    previewElement.src = URL.createObjectURL(file);
+  }
   openForm();
 }
 

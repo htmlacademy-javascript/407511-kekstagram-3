@@ -1,4 +1,4 @@
-import {ERROR_SHOW_TIME, MessageId} from './consts.js';
+import {ERROR_SHOW_TIME, MessageId, DEBOUNCE_DELAY} from './consts.js';
 
 
 // Генерирует случайное положительное целое число в интерале от min (включительно) до max(включительно)
@@ -58,4 +58,14 @@ function onDataLoadError () {
   }, ERROR_SHOW_TIME);
 }
 
-export {getRandomArrElement, getRandomInteger, createIdGenerator, isEscapeKey, isEnterKey, isItemUnique, removeExtraSpaces, onDataLoadError};
+// При переключении фильтров, отрисовка изображений будет производиться не чаще, чем один раз 500 мс
+function debounce (callback, timeoutDelay = DEBOUNCE_DELAY) {
+  let timeoutId;
+
+  return (...rest) => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => callback(...rest), timeoutDelay);
+  };
+}
+
+export {getRandomArrElement, getRandomInteger, createIdGenerator, isEscapeKey, isEnterKey, isItemUnique, removeExtraSpaces, onDataLoadError, debounce};

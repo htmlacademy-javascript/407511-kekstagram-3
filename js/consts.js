@@ -132,5 +132,15 @@ const METHOD = {
 
 const ERROR_SHOW_TIME = 5000;
 
+const SortId = {
+  DEFAULT: 'filter-default',
+  RANDOM: 'filter-random',
+  DISCUSSED: 'filter-discussed'
+};
 
-export {PHOTO_COUNT, CommentCount, Likes, AvatarId, PhotoId, CommentId, CommentLength, DescriptionLength, NAMES, DESCRIPTION_MOCK, COMMENT_MOCK, MINUTES_PER_HOUR, COMMENTS_UPLOAD_STEP, DefaultFilter, EffectToFilterName, Scale, ValidationSetting, ValidationError, MessageId, BASE_URL, Route, METHOD, ERROR_SHOW_TIME};
+const RANDOM_PHOTO_COUNT = 10;
+
+const DEBOUNCE_DELAY = 500;
+
+
+export {PHOTO_COUNT, CommentCount, Likes, AvatarId, PhotoId, CommentId, CommentLength, DescriptionLength, NAMES, DESCRIPTION_MOCK, COMMENT_MOCK, MINUTES_PER_HOUR, COMMENTS_UPLOAD_STEP, DefaultFilter, EffectToFilterName, Scale, ValidationSetting, ValidationError, MessageId, BASE_URL, Route, METHOD, ERROR_SHOW_TIME, SortId, RANDOM_PHOTO_COUNT, DEBOUNCE_DELAY};

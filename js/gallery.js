@@ -1,6 +1,7 @@
 import {openBigPicture} from './big-picure.js';
 import {renderElements} from './renderer.js';
 import {createPictureElement} from './picture.js';
+import {getSortedPictures} from './sort.js';
 
 const bodyElement = document.querySelector('body');
 const galleryElement = document.querySelector('.pictures');
@@ -21,10 +22,24 @@ function onGalleryClick (pictures, evt) {
 }
 
 function renderGallery (pictures) {
-  renderElements(pictures, galleryElement, createPictureElement);
+  clearGallery();
+  const currentSort = document.querySelector('.img-filters__button--active').getAttribute('id');
+  const sortedPictures = getSortedPictures(currentSort, pictures);
+
+  renderElements(sortedPictures, galleryElement, createPictureElement);
   galleryElement.addEventListener('click', (evt) => {
-    onGalleryClick(pictures, evt);
+    onGalleryClick(sortedPictures, evt);
   });
+}
+
+function clearGallery () {
+  const pictureElements = document.querySelectorAll('.picture');
+
+  if (pictureElements.length) {
+    for (const element of pictureElements) {
+      element.remove();
+    }
+  }
 }
 
 export {renderGallery};

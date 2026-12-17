@@ -6,11 +6,11 @@ function load (path, method = METHOD.GET, body = null) {
     method: method,
     body: body
   })
-    .then((responce) => {
-      if (!responce.ok) {
+    .then((response) => {
+      if (!response.ok) {
         throw new Error();
       }
-      return responce.json();
+      return response.json();
     })
     .catch(() => {
       throw new Error();

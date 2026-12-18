@@ -151,7 +151,12 @@ function onFileUpload () {
   const isFormatValid = FILE_FORMATS.some((format) => fileName.endsWith(format));
 
   if (isFormatValid) {
-    previewElement.src = URL.createObjectURL(file);
+    const fileUrl = URL.createObjectURL(file);
+    previewElement.src = fileUrl;
+    const previewThumbnailsElements = document.querySelectorAll('.effects__preview');
+    previewThumbnailsElements.forEach((element) => {
+      element.style.backgroundImage = `url('${fileUrl}')`;
+    });
   }
   openForm();
 }

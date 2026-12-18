@@ -9,10 +9,6 @@ function getRandomInteger (a, b) {
   return Math.floor(result);
 }
 
-function getRandomArrElement (elements) {
-  return elements[getRandomInteger(0, elements.length - 1)];
-}
-
 // Функция-генератор для получения уникальных идентификаторов
 function createIdGenerator (min, max) {
   const previousIds = [];
@@ -34,10 +30,6 @@ function createIdGenerator (min, max) {
 
 function isEscapeKey (evt) {
   return evt.key === 'Escape';
-}
-
-function isEnterKey (evt) {
-  return evt.key === 'Enter';
 }
 
 function isItemUnique (item, sequence) {
@@ -68,4 +60,4 @@ function debounce (callback, timeoutDelay = DEBOUNCE_DELAY) {
   };
 }
 
-export {getRandomArrElement, getRandomInteger, createIdGenerator, isEscapeKey, isEnterKey, isItemUnique, removeExtraSpaces, onDataLoadError, debounce};
+export {createIdGenerator, isEscapeKey, isItemUnique, removeExtraSpaces, onDataLoadError, debounce};

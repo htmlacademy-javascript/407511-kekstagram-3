@@ -6,33 +6,26 @@ import {getSortedPictures} from './sort.js';
 const bodyElement = document.querySelector('body');
 const galleryElement = document.querySelector('.pictures');
 
-function openModal () {
-  bodyElement.classList.add('modal-open');
-}
+let currentPictures = [];
 
-function onGalleryClick (pictures, evt) {
+const openModal = () => {
+  bodyElement.classList.add('modal-open');
+};
+
+const onGalleryClick = (evt) => {
   const pictureElement = evt.target.closest('.picture');
   if (pictureElement) {
     const imageElement = pictureElement.querySelector('img');
     const src = imageElement.attributes.src.value;
-    const picture = pictures.find((photo) => photo.url === src);
-    openBigPicture(picture);
-    openModal();
+    const picture = currentPictures.find((photo) => photo.url === src);
+    if (picture) {
+      openBigPicture(picture);
+      openModal();
+    }
   }
-}
+};
 
-function renderGallery (pictures) {
-  clearGallery();
-  const currentSort = document.querySelector('.img-filters__button--active').getAttribute('id');
-  const sortedPictures = getSortedPictures(currentSort, pictures);
-
-  renderElements(sortedPictures, galleryElement, createPictureElement);
-  galleryElement.addEventListener('click', (evt) => {
-    onGalleryClick(sortedPictures, evt);
-  });
-}
-
-function clearGallery () {
+const clearGallery = () => {
   const pictureElements = document.querySelectorAll('.picture');
 
   if (pictureElements.length) {
@@ -40,6 +33,15 @@ function clearGallery () {
       element.remove();
     }
   }
-}
+};
+
+const renderGallery = (pictures) => {
+  clearGallery();
+  const currentSort = document.querySelector('.img-filters__button--active').getAttribute('id');
+  currentPictures = getSortedPictures(currentSort, pictures);
+  renderElements(currentPictures, galleryElement, createPictureElement);
+};
+
+galleryElement.addEventListener('click', onGalleryClick);
 
 export {renderGallery};

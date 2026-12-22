@@ -1,6 +1,6 @@
 import {createSlider, resetFilter, deleteSlider} from './slider.js';
 import {isEscapeKey} from './util.js';
-import {Scale, MessageId} from './consts.js';
+import {Scale, MessageId, FILE_FORMATS} from './consts.js';
 import {checkIsFormValid, resetFormErrors} from './form-validation.js';
 import {sendData} from './api.js';
 
@@ -17,23 +17,26 @@ const commentElement = formElement.querySelector('.text__description');
 const submitElement = formElement.querySelector('.img-upload__submit');
 
 
-function openForm () {
+const openForm = () => {
   overlayElement.classList.remove('hidden');
   bodyElement.classList.add('modal-open');
-  closeButtonElement.addEventListener('click', onCloseButtonClick);
   document.addEventListener('keydown', onDocumentKeydown);
   createSlider();
-}
+};
 
-function closeForm () {
+const closeForm = () => {
   overlayElement.classList.add('hidden');
   bodyElement.classList.remove('modal-open');
-  closeButtonElement.removeEventListener('click', onCloseButtonClick);
   document.removeEventListener('keydown', onDocumentKeydown);
   deleteSlider();
-}
+};
 
-function resetForm () {
+const resizePhoto = (value) => {
+  const scale = value / 100;
+  previewElement.style.transform = `scale(${scale})`;
+};
+
+const resetForm = () => {
   document.querySelector('.img-upload__input').value = null;
   document.querySelector('.scale__control--value').value = `${Scale.DEFAULT }%`;
   document.querySelector('.text__hashtags').value = '';
@@ -41,13 +44,16 @@ function resetForm () {
   resetFilter();
   resizePhoto(Scale.DEFAULT);
   resetFormErrors();
-}
+};
 
-function onCloseButtonClick () {
+const onCloseButtonClick = () => {
   resetForm();
   closeForm();
-}
+};
 
+closeButtonElement.addEventListener('click', onCloseButtonClick);
+
+// Function declaration для поднятия
 function onDocumentKeydown (evt) {
   if (isEscapeKey(evt)) {
     if (evt.target === hashtagsElement || evt.target === commentElement) {
@@ -60,12 +66,7 @@ function onDocumentKeydown (evt) {
   }
 }
 
-function resizePhoto (value) {
-  const scale = value / 100;
-  previewElement.style.transform = `scale(${scale})`;
-}
-
-function updateScale (value) {
+const updateScale = (value) => {
   const valueInput = document.querySelector('.scale__control--value');
   const oldValue = parseInt(valueInput.value, 10);
   const newValue = oldValue + value;
@@ -73,7 +74,7 @@ function updateScale (value) {
     valueInput.value = `${newValue}%`;
     resizePhoto(newValue);
   }
-}
+};
 
 zoomInButtonElement.addEventListener('click', () => {
   updateScale(Scale.STEP);
@@ -83,38 +84,39 @@ zoomOutButtonElement.addEventListener('click', () => {
   updateScale(-Scale.STEP);
 });
 
-function removeMessage (element) {
+const removeMessage = (element) => {
   document.removeEventListener('click', onLayoutClick);
   document.removeEventListener('keydown', onMessageKeydown);
-  document.addEventListener('keydown', onDocumentKeydown);
-  element.remove();
-}
 
+  const isFormOpen = !overlayElement.matches('.hidden');
+  if (isFormOpen) {
+    document.addEventListener('keydown', onDocumentKeydown);
+  }
+  element.remove();
+};
+
+// Function declaration для поднятия
 function onLayoutClick (evt) {
-  const isMessageElement = Object.values(MessageId).includes(evt.target.className);
-  if (isMessageElement) {
+  const isLayoutClick = Object.values(MessageId).some((id) => evt.target.classList.contains(id));
+  if (isLayoutClick) {
     removeMessage(evt.target);
   }
 }
 
+// Function declaration для поднятия
 function onMessageKeydown (evt) {
   if (isEscapeKey(evt)) {
-    let messageElement = null;
     const selectors = Object.values(MessageId);
     selectors.forEach((selector) => {
       const element = document.querySelector(`.${selector}`);
       if (element) {
-        messageElement = element;
+        removeMessage(element);
       }
     });
-
-    if (messageElement) {
-      removeMessage(messageElement);
-    }
   }
 }
 
-function showMessage (id) {
+const showMessage = (id) => {
   const messageElement = document.querySelector(`#${id}`).content.querySelector(`.${id}`).cloneNode(true);
   document.body.append(messageElement);
 
@@ -125,29 +127,41 @@ function showMessage (id) {
   closeElement.addEventListener('click', () => {
     removeMessage(messageElement);
   });
-}
+};
 
-function disableSubmitButton () {
+const disableSubmitButton = () => {
   submitElement.disabled = true;
-}
+};
 
-function enableSubmitButton () {
+const enableSubmitButton = () => {
   submitElement.disabled = false;
-}
+};
 
-function onSubmitError () {
+const onSubmitError = () => {
   showMessage(MessageId.ERROR);
-}
+};
 
-function onSubmitSuccess () {
+const onSubmitSuccess = () => {
   resetForm();
   closeForm();
   showMessage(MessageId.SUCCESS);
-}
+};
 
-function onFileUpload () {
+const onFileUpload = () => {
+  const file = uploadInputElement.files[0];
+  const fileName = file.name.toLowerCase();
+  const isFormatValid = FILE_FORMATS.some((format) => fileName.endsWith(format));
+
+  if (isFormatValid) {
+    const fileUrl = URL.createObjectURL(file);
+    previewElement.src = fileUrl;
+    const previewThumbnailsElements = formElement.querySelectorAll('.effects__preview');
+    previewThumbnailsElements.forEach((element) => {
+      element.style.backgroundImage = `url('${fileUrl}')`;
+    });
+  }
   openForm();
-}
+};
 
 uploadInputElement.addEventListener('change', onFileUpload);
 
@@ -162,7 +176,6 @@ formElement.addEventListener('submit', (evt) => {
       .then(onSubmitSuccess)
       .catch(onSubmitError)
       .finally(enableSubmitButton);
-
   } else {
     onSubmitError();
   }

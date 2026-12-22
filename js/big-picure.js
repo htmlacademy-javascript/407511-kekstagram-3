@@ -17,8 +17,15 @@ const showMoreElement = bigPictureElement.querySelector('.comments-loader');
 let pictureComments = [];
 let shownCount = 0;
 
+const showMoreButton = () => {
+  showMoreElement.classList.remove('hidden');
+};
 
-function openBigPicture (picture) {
+const hideMoreButton = () => {
+  showMoreElement.classList.add('hidden');
+};
+
+const openBigPicture = (picture) => {
   const {url, description, likes, comments} = picture;
   imageElement.src = url;
   likesCountElement.textContent = likes;
@@ -40,9 +47,9 @@ function openBigPicture (picture) {
 
   bigPictureElement.classList.remove('hidden');
   document.addEventListener('keydown', onDocumentKeydown);
-}
+};
 
-function onMoreButtonClick () {
+const onMoreButtonClick = () => {
   const comments = pictureComments.slice(shownCount, shownCount + COMMENTS_UPLOAD_STEP);
   renderElements(comments, commentListElement, createCommentElement);
   shownCount += comments.length;
@@ -51,22 +58,21 @@ function onMoreButtonClick () {
   if (shownCount === pictureComments.length) {
     hideMoreButton();
   }
-}
+};
 
-function showMoreButton () {
-  showMoreElement.classList.remove('hidden');
-  showMoreElement.addEventListener('click', onMoreButtonClick);
-}
+showMoreElement.addEventListener('click', onMoreButtonClick);
 
-function hideMoreButton () {
-  showMoreElement.classList.add('hidden');
-  showMoreElement.removeEventListener('click', onMoreButtonClick);
-}
-
-function closeModal () {
+const closeModal = () => {
   bodyElement.classList.remove('modal-open');
-}
+};
 
+const closeBigPicture = () => {
+  bigPictureElement.classList.add('hidden');
+  document.removeEventListener('keydown', onDocumentKeydown);
+};
+
+
+// Function declaration для поднятия
 function onDocumentKeydown (evt) {
   if (isEscapeKey(evt)) {
     evt.preventDefault();
@@ -75,15 +81,10 @@ function onDocumentKeydown (evt) {
   }
 }
 
-function closeBigPicture () {
-  bigPictureElement.classList.add('hidden');
-  document.removeEventListener('keydown', onDocumentKeydown);
-}
-
-function onCloseButtonClick () {
+const onCloseButtonClick = () => {
   closeBigPicture();
   closeModal();
-}
+};
 
 closeButtonElement.addEventListener('click', onCloseButtonClick);
 

@@ -1,21 +1,19 @@
 import {createIdGenerator} from './util.js';
-import {PHOTO_COUNT, SortId, RANDOM_PHOTO_COUNT} from './consts.js';
+import {SortId, RANDOM_PHOTO_COUNT} from './consts.js';
 
 const sortElement = document.querySelector('.img-filters');
 const sortFormElement = sortElement.querySelector('.img-filters__form');
 
 
-function getRandomPictures (arr, count) {
-  const generatePhotoIndex = createIdGenerator(0, PHOTO_COUNT - 1);
+const getRandomPictures = (arr, count) => {
+  const generatePhotoIndex = createIdGenerator(0, arr.length - 1);
   const pictures = Array.from({length: count}, () => arr[generatePhotoIndex()]);
   return pictures;
-}
+};
 
-function comparePictures (first, second) {
-  return second.comments.length - first.comments.length;
-}
+const comparePictures = (first, second) => second.comments.length - first.comments.length;
 
-function getSortedPictures (sortName, photos) {
+const getSortedPictures = (sortName, photos) => {
   switch (sortName) {
     case SortId.DEFAULT:
       return photos;
@@ -26,15 +24,15 @@ function getSortedPictures (sortName, photos) {
     default:
       return photos;
   }
-}
+};
 
-function toggleSortButton (button) {
+const toggleSortButton = (button) => {
   button.classList.toggle('img-filters__button--active');
-}
+};
 
-function setSortClick (cb) {
+const setSortClick = (cb) => {
   sortFormElement.addEventListener('click', (evt) => {
-    if (evt.target.classList.contains('img-filters__button')) {
+    if (evt.target.matches('.img-filters__button')) {
       const currentSortElement = sortFormElement.querySelector('.img-filters__button--active');
       const currentSort = currentSortElement.getAttribute('id');
 
@@ -45,15 +43,15 @@ function setSortClick (cb) {
       }
     }
   });
-}
+};
 
-function showSort () {
+const showSort = () => {
   sortElement.classList.remove('img-filters--inactive');
-}
+};
 
-function hideSort () {
+const hideSort = () => {
   sortElement.classList.add('img-filters--inactive');
-}
+};
 
 
 export {getSortedPictures, setSortClick, showSort, hideSort};

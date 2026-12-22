@@ -15,39 +15,35 @@ const pristine = new Pristine(formElement, {
   errorTextClass: 'img-upload__field-wrapper--error'
 }, false);
 
-function getHashtags (str) {
-  return removeExtraSpaces(str).toLowerCase().split(' ');
-}
+const getHashtags = (str) => removeExtraSpaces(str).toLowerCase().split(' ');
 
-function isHashtagsCountValid (input) {
+const isHashtagsCountValid = (input) => {
   const items = getHashtags(input);
   return items.length <= ValidationSetting.HASHTAG_COUNT;
-}
+};
 
-function areHashtagsUnique (input) {
+const areHashtagsUnique = (input) => {
   const items = getHashtags(input);
   return items.every((item, i, arr) => isItemUnique(item, arr));
-}
+};
 
-function areHashtagsValid (input) {
+const areHashtagsValid = (input) => {
   if (input.length === 0) {
     return true;
   }
   const items = getHashtags(input);
   return items.every((item) => ValidationSetting.HASHTAG_REGEXP.test(item));
-}
+};
 
-function areHashtagsLengthsValid (input) {
+const areHashtagsLengthsValid = (input) => {
   if (input.length === 0) {
     return true;
   }
   const items = getHashtags(input);
   return items.every((item) => item.length <= ValidationSetting.HASHTAG_LENGTH);
-}
+};
 
-function isCommentLengthValid (comment) {
-  return comment.length <= ValidationSetting.MESSAGE_LENGTH;
-}
+const isCommentLengthValid = (comment) => comment.length <= ValidationSetting.MESSAGE_LENGTH;
 
 pristine.addValidator(hashtagsElement, areHashtagsUnique, ValidationError.NON_UNIQUE);
 pristine.addValidator(hashtagsElement, isHashtagsCountValid, ValidationError.HASHTAG_COUNT);
@@ -55,20 +51,18 @@ pristine.addValidator(hashtagsElement, areHashtagsValid, ValidationError.HASHTAG
 pristine.addValidator(hashtagsElement, areHashtagsLengthsValid, ValidationError.HASHTAG_LENGTH);
 pristine.addValidator(commentElement, isCommentLengthValid, ValidationError.COMMENT_LENGTH);
 
-function onInputChange (evt) {
+const onInputChange = (evt) => {
   evt.target.value = removeExtraSpaces(evt.target.value);
   pristine.validate(evt.target);
-}
+};
 
 hashtagsElement.addEventListener('change', onInputChange);
 commentElement.addEventListener('change', onInputChange);
 
-function checkIsFormValid () {
-  return pristine.validate();
-}
+const checkIsFormValid = () => pristine.validate();
 
-function resetFormErrors () {
+const resetFormErrors = () => {
   pristine.reset();
-}
+};
 
 export {checkIsFormValid, resetFormErrors};

@@ -1,5 +1,3 @@
-const PHOTO_COUNT = 25;
-
 const COMMENTS_UPLOAD_STEP = 5;
 
 const DefaultFilter = {
@@ -29,6 +27,8 @@ const ValidationSetting = {
   HASHTAG_LENGTH: 20
 };
 
+const FILE_FORMATS = ['.png', '.jpg', '.jpeg', '.webp', '.avif'];
+
 const ValidationError = {
   NON_UNIQUE: 'Хэштеги не должны повторяться.',
   HASHTAG_COUNT: 'Нельзя указать больше 5 хэштегов.',
@@ -43,6 +43,8 @@ const MessageId = {
   DATA_ERROR: 'data-error'
 };
 
+const ERROR_SHOW_TIME = 5000;
+
 const BASE_URL = 'https://32.javascript.htmlacademy.pro/kekstagram';
 
 const Route = {
@@ -50,12 +52,10 @@ const Route = {
   SEND_DATA: '/'
 };
 
-const METHOD = {
+const Method = {
   GET: 'GET',
   POST: 'POST'
 };
-
-const ERROR_SHOW_TIME = 5000;
 
 const SortId = {
   DEFAULT: 'filter-default',
@@ -67,7 +67,4 @@ const RANDOM_PHOTO_COUNT = 10;
 
 const DEBOUNCE_DELAY = 500;
 
-const FILE_FORMATS = ['.png', '.jpg', '.jpeg', '.webp', '.avif'];
-
-
-export {PHOTO_COUNT, COMMENTS_UPLOAD_STEP, DefaultFilter, EffectToFilterName, Scale, ValidationSetting, ValidationError, MessageId, BASE_URL, Route, METHOD, ERROR_SHOW_TIME, SortId, RANDOM_PHOTO_COUNT, DEBOUNCE_DELAY, FILE_FORMATS};
+export {COMMENTS_UPLOAD_STEP, DefaultFilter, EffectToFilterName, Scale, ValidationSetting, ValidationError, MessageId, BASE_URL, Route, Method, ERROR_SHOW_TIME, SortId, RANDOM_PHOTO_COUNT, DEBOUNCE_DELAY, FILE_FORMATS};

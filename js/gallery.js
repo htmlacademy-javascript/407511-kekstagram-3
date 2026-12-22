@@ -8,11 +8,11 @@ const galleryElement = document.querySelector('.pictures');
 
 let currentPictures = [];
 
-function openModal () {
+const openModal = () => {
   bodyElement.classList.add('modal-open');
-}
+};
 
-function onGalleryClick (evt) {
+const onGalleryClick = (evt) => {
   const pictureElement = evt.target.closest('.picture');
   if (pictureElement) {
     const imageElement = pictureElement.querySelector('img');
@@ -23,9 +23,9 @@ function onGalleryClick (evt) {
       openModal();
     }
   }
-}
+};
 
-function clearGallery () {
+const clearGallery = () => {
   const pictureElements = document.querySelectorAll('.picture');
 
   if (pictureElements.length) {
@@ -33,14 +33,14 @@ function clearGallery () {
       element.remove();
     }
   }
-}
+};
 
-function renderGallery (pictures) {
+const renderGallery = (pictures) => {
   clearGallery();
   const currentSort = document.querySelector('.img-filters__button--active').getAttribute('id');
   currentPictures = getSortedPictures(currentSort, pictures);
   renderElements(currentPictures, galleryElement, createPictureElement);
-}
+};
 
 galleryElement.addEventListener('click', onGalleryClick);
 

@@ -1,8 +1,7 @@
-import {BASE_URL, Route, METHOD} from './consts.js';
+import {BASE_URL, Route, Method} from './consts.js';
 
-
-function load (path, method = METHOD.GET, body = null) {
-  return fetch(`${BASE_URL}${path}`, {
+const load = (path, method = Method.GET, body = null) =>
+  fetch(`${BASE_URL}${path}`, {
     method: method,
     body: body
   })
@@ -15,14 +14,9 @@ function load (path, method = METHOD.GET, body = null) {
     .catch(() => {
       throw new Error();
     });
-}
 
-function getData () {
-  return load(Route.GET_DATA);
-}
+const getData = () => load(Route.GET_DATA);
 
-function sendData (body) {
-  return load(Route.SEND_DATA, METHOD.POST, body);
-}
+const sendData = (body) => load(Route.SEND_DATA, Method.POST, body);
 
 export {getData, sendData};

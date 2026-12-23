@@ -176,7 +176,5 @@ formElement.addEventListener('submit', (evt) => {
       .then(onSubmitSuccess)
       .catch(onSubmitError)
       .finally(enableSubmitButton);
-  } else {
-    onSubmitError();
   }
 });

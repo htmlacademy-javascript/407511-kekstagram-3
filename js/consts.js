@@ -37,6 +37,11 @@ const ValidationError = {
   COMMENT_LENGTH: 'Длина комментария больше 140 символов.',
 };
 
+const SubmitButtonText = {
+  IDLE: 'Опубликовать',
+  SENDING: 'Отправка...'
+};
+
 const MessageId = {
   ERROR: 'error',
   SUCCESS: 'success',
@@ -67,4 +72,4 @@ const RANDOM_PHOTO_COUNT = 10;
 
 const DEBOUNCE_DELAY = 500;
 
-export {COMMENTS_UPLOAD_STEP, DefaultFilter, EffectToFilterName, Scale, ValidationSetting, ValidationError, MessageId, BASE_URL, Route, Method, ERROR_SHOW_TIME, SortId, RANDOM_PHOTO_COUNT, DEBOUNCE_DELAY, FILE_FORMATS};
+export {COMMENTS_UPLOAD_STEP, DefaultFilter, EffectToFilterName, Scale, ValidationSetting, ValidationError, MessageId, BASE_URL, Route, Method, ERROR_SHOW_TIME, SortId, RANDOM_PHOTO_COUNT, DEBOUNCE_DELAY, FILE_FORMATS, SubmitButtonText};

@@ -74,6 +74,14 @@ const deleteSlider = () => {
   sliderElement.noUiSlider.destroy();
 };
 
+const disableSlider = () => {
+  sliderElement.setAttribute('disabled', true);
+};
+
+const enableSlider = () => {
+  sliderElement.removeAttribute('disabled');
+};
+
 const resetFilter = () => {
   document.querySelector(`[type="radio"][value=${DefaultFilter.name}]`).checked = true;
   applyDefaultFilter();
@@ -94,4 +102,4 @@ const onFilterChange = (evt) => {
 filterControlsElement.addEventListener('change', onFilterChange);
 
 
-export {createSlider, resetFilter, deleteSlider};
+export {createSlider, resetFilter, deleteSlider, disableSlider, enableSlider};

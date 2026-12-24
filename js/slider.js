@@ -59,10 +59,10 @@ const createSlider = () => {
 };
 
 const updateSliderSettings = (filterName) => {
-  const {max, step} = EffectToFilterName[filterName];
+  const {min, max, step} = EffectToFilterName[filterName];
   sliderElement.noUiSlider.updateOptions({
     range: {
-      min: 0,
+      min: min,
       max: max,
     },
     start: max,
@@ -74,8 +74,17 @@ const deleteSlider = () => {
   sliderElement.noUiSlider.destroy();
 };
 
+const disableSlider = () => {
+  sliderElement.setAttribute('disabled', true);
+};
+
+const enableSlider = () => {
+  sliderElement.removeAttribute('disabled');
+};
+
 const resetFilter = () => {
   document.querySelector(`[type="radio"][value=${DefaultFilter.name}]`).checked = true;
+  applyDefaultFilter();
 };
 
 const onFilterChange = (evt) => {
@@ -93,4 +102,4 @@ const onFilterChange = (evt) => {
 filterControlsElement.addEventListener('change', onFilterChange);
 
 
-export {createSlider, resetFilter, deleteSlider};
+export {createSlider, resetFilter, deleteSlider, disableSlider, enableSlider};

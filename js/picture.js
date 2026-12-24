@@ -1,12 +1,14 @@
-const createPictureElement = (photo) => {
-  const {url, description, likes, comments} = photo;
-  const photoTemplate = document.querySelector('#picture').content.querySelector('.picture');
-  const photoElement = photoTemplate.cloneNode(true);
-  photoElement.querySelector('.picture__img').src = url;
-  photoElement.querySelector('.picture__img').alt = description;
-  photoElement.querySelector('.picture__likes').textContent = likes;
-  photoElement.querySelector('.picture__comments').textContent = comments.length;
-  return photoElement;
+const pictureTemplate = document.querySelector('#picture').content.querySelector('.picture');
+
+const createPictureElement = (picture) => {
+  const {url, description, likes, comments} = picture;
+  const pictureElement = pictureTemplate.cloneNode(true);
+  const imageElement = pictureElement.querySelector('.picture__img');
+  imageElement.src = url;
+  imageElement.alt = description;
+  pictureElement.querySelector('.picture__likes').textContent = likes;
+  pictureElement.querySelector('.picture__comments').textContent = comments.length;
+  return pictureElement;
 };
 
 export {createPictureElement};

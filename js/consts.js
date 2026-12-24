@@ -10,7 +10,7 @@ const EffectToFilterName = {
   'sepia': {name: 'sepia', min: 0, max: 1, step: 0.1},
   'marvin': {name: 'invert', min: 0, max: 100, step: 1, unit: '%'},
   'phobos': {name: 'blur', min: 0, max: 3, step: 0.1, unit: 'px'},
-  'heat': {name: 'brightness', min: 0, max: 3, step: 0.1}
+  'heat': {name: 'brightness', min: 1, max: 3, step: 0.1}
 };
 
 const Scale = {
@@ -35,6 +35,11 @@ const ValidationError = {
   HASHTAG_VALIDITY: 'Хэштег должен начинаться с символа # и состоять только из букв и чисел.',
   HASHTAG_LENGTH: 'Максимальная длина хэштега - 20 символов',
   COMMENT_LENGTH: 'Длина комментария больше 140 символов.',
+};
+
+const SubmitButtonText = {
+  IDLE: 'Опубликовать',
+  SENDING: 'Отправка...'
 };
 
 const MessageId = {
@@ -67,4 +72,4 @@ const RANDOM_PHOTO_COUNT = 10;
 
 const DEBOUNCE_DELAY = 500;
 
-export {COMMENTS_UPLOAD_STEP, DefaultFilter, EffectToFilterName, Scale, ValidationSetting, ValidationError, MessageId, BASE_URL, Route, Method, ERROR_SHOW_TIME, SortId, RANDOM_PHOTO_COUNT, DEBOUNCE_DELAY, FILE_FORMATS};
+export {COMMENTS_UPLOAD_STEP, DefaultFilter, EffectToFilterName, Scale, ValidationSetting, ValidationError, MessageId, BASE_URL, Route, Method, ERROR_SHOW_TIME, SortId, RANDOM_PHOTO_COUNT, DEBOUNCE_DELAY, FILE_FORMATS, SubmitButtonText};

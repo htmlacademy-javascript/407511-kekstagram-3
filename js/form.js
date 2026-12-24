@@ -1,6 +1,6 @@
-import {createSlider, resetFilter, deleteSlider} from './slider.js';
+import {createSlider, resetFilter, deleteSlider, disableSlider, enableSlider} from './slider.js';
 import {isEscapeKey} from './util.js';
-import {Scale, MessageId, FILE_FORMATS} from './consts.js';
+import {Scale, MessageId, FILE_FORMATS, SubmitButtonText} from './consts.js';
 import {checkIsFormValid, resetFormErrors} from './form-validation.js';
 import {sendData} from './api.js';
 
@@ -15,6 +15,7 @@ const previewElement = formElement.querySelector('.img-upload__preview img');
 const hashtagsElement = formElement.querySelector('.text__hashtags');
 const commentElement = formElement.querySelector('.text__description');
 const submitElement = formElement.querySelector('.img-upload__submit');
+const fieldsetElements = formElement.querySelectorAll('fieldset');
 
 
 const openForm = () => {
@@ -36,13 +37,17 @@ const resizePhoto = (value) => {
   previewElement.style.transform = `scale(${scale})`;
 };
 
+const resetScale = () => {
+  previewElement.style.transform = null;
+};
+
 const resetForm = () => {
   document.querySelector('.img-upload__input').value = null;
   document.querySelector('.scale__control--value').value = `${Scale.DEFAULT }%`;
   document.querySelector('.text__hashtags').value = '';
   document.querySelector('.text__description').value = '';
   resetFilter();
-  resizePhoto(Scale.DEFAULT);
+  resetScale();
   resetFormErrors();
 };
 
@@ -129,14 +134,6 @@ const showMessage = (id) => {
   });
 };
 
-const disableSubmitButton = () => {
-  submitElement.disabled = true;
-};
-
-const enableSubmitButton = () => {
-  submitElement.disabled = false;
-};
-
 const onSubmitError = () => {
   showMessage(MessageId.ERROR);
 };
@@ -165,16 +162,36 @@ const onFileUpload = () => {
 
 uploadInputElement.addEventListener('change', onFileUpload);
 
+const disableForm = () => {
+  submitElement.disabled = true;
+  submitElement.textContent = SubmitButtonText.SENDING;
+  fieldsetElements.forEach((fieldset) => {
+    fieldset.disabled = true;
+  });
+  disableSlider();
+  closeButtonElement.disabled = true;
+  document.removeEventListener('keydown', onDocumentKeydown);
+};
+
+const enableForm = () => {
+  submitElement.disabled = false;
+  submitElement.textContent = SubmitButtonText.IDLE;
+  fieldsetElements.forEach((fieldset) => {
+    fieldset.disabled = false;
+  });
+  enableSlider();
+  closeButtonElement.disabled = false;
+};
+
 formElement.addEventListener('submit', (evt) => {
   evt.preventDefault();
   const isValid = checkIsFormValid();
   if (isValid) {
-    disableSubmitButton();
     const data = new FormData(evt.target);
-
+    disableForm();
     sendData(data)
       .then(onSubmitSuccess)
       .catch(onSubmitError)
-      .finally(enableSubmitButton);
+      .finally(enableForm);
   }
 });

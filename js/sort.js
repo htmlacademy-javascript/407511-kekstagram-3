@@ -14,11 +14,12 @@ const getRandomPictures = (arr, count) => {
 const comparePictures = (first, second) => second.comments.length - first.comments.length;
 
 const getSortedPictures = (sortName, photos) => {
+  const randomCount = photos.length >= RANDOM_PHOTO_COUNT ? RANDOM_PHOTO_COUNT : photos.length;
   switch (sortName) {
     case SortId.DEFAULT:
       return photos;
     case SortId.RANDOM:
-      return getRandomPictures(photos, RANDOM_PHOTO_COUNT);
+      return getRandomPictures(photos, randomCount);
     case SortId.DISCUSSED:
       return photos.slice().sort(comparePictures);
     default:

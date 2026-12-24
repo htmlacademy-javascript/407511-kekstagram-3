@@ -36,13 +36,17 @@ const resizePhoto = (value) => {
   previewElement.style.transform = `scale(${scale})`;
 };
 
+const resetScale = () => {
+  previewElement.style.transform = null;
+};
+
 const resetForm = () => {
   document.querySelector('.img-upload__input').value = null;
   document.querySelector('.scale__control--value').value = `${Scale.DEFAULT }%`;
   document.querySelector('.text__hashtags').value = '';
   document.querySelector('.text__description').value = '';
   resetFilter();
-  resizePhoto(Scale.DEFAULT);
+  resetScale();
   resetFormErrors();
 };
 

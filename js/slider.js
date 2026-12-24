@@ -76,6 +76,7 @@ const deleteSlider = () => {
 
 const resetFilter = () => {
   document.querySelector(`[type="radio"][value=${DefaultFilter.name}]`).checked = true;
+  applyDefaultFilter();
 };
 
 const onFilterChange = (evt) => {

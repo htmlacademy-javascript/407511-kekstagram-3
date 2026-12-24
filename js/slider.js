@@ -59,10 +59,10 @@ const createSlider = () => {
 };
 
 const updateSliderSettings = (filterName) => {
-  const {max, step} = EffectToFilterName[filterName];
+  const {min, max, step} = EffectToFilterName[filterName];
   sliderElement.noUiSlider.updateOptions({
     range: {
-      min: 0,
+      min: min,
       max: max,
     },
     start: max,
